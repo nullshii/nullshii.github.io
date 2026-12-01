@@ -29,7 +29,7 @@ export interface UiStrings {
   contact: { heading: string; intro: string; email: string; linkedin: string };
   theme: { label: string; light: string; dark: string; system: string };
   language: { label: string };
-  footer: { builtWith: string; ciAlt: string };
+  footer: { builtWith: string };
   meta: { title: string; description: string };
 }
 
@@ -69,7 +69,6 @@ export const ui: Record<Locale, UiStrings> = {
     footer: {
       builtWith:
         'Built with Vite, React, TypeScript, Tailwind · tested with Vitest + Playwright · deployed via GitHub Actions',
-      ciAlt: 'CI status',
     },
     meta: {
       title: 'Fuad Mammadov — Software Engineer',
@@ -112,7 +111,6 @@ export const ui: Record<Locale, UiStrings> = {
     footer: {
       builtWith:
         'Vite, React, TypeScript, Tailwind ilə hazırlanıb · Vitest + Playwright ilə test edilib · GitHub Actions ilə yerləşdirilib',
-      ciAlt: 'CI statusu',
     },
     meta: {
       title: 'Fuad Mammadov — Proqram Mühəndisi',
@@ -155,7 +153,6 @@ export const ui: Record<Locale, UiStrings> = {
     footer: {
       builtWith:
         'Сделано на Vite, React, TypeScript, Tailwind · протестировано Vitest + Playwright · развёрнуто через GitHub Actions',
-      ciAlt: 'Статус CI',
     },
     meta: {
       title: 'Fuad Mammadov — инженер-программист',

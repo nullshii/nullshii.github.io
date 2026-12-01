@@ -112,9 +112,9 @@ describe('<App />', () => {
     expect(document.documentElement.dataset.theme).toBe('system');
   });
 
-  it('shows the footer stack line and CI badge', () => {
-    render(<App locale="en" />);
+  it('shows the footer stack line without a CI badge', () => {
+    const { container } = render(<App locale="en" />);
     expect(screen.getByText(/Built with Vite, React, TypeScript, Tailwind/)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'CI status' })).toBeInTheDocument();
+    expect(container.querySelector('footer img')).toBeNull();
   });
 });
