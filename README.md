@@ -1,5 +1,3 @@
-# Fuad Mammadov — portfolio
-
 [![CI](https://github.com/nullshii/nullshii.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/nullshii/nullshii.github.io/actions/workflows/ci.yml)
 
 Personal portfolio site in English, Azerbaijani and Russian. Built with **Vite + React + TypeScript + Tailwind CSS v4** and prerendered to static HTML: each language gets its own page (`/en/`, `/az/`, `/ru/`), which React then hydrates in the browser.
