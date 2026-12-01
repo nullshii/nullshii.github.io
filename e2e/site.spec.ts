@@ -29,6 +29,15 @@ test.describe('page load', () => {
     await context.close();
   });
 
+  test('links every favicon variant that it ships', async ({ page, request }) => {
+    await page.goto('/en/');
+    const hrefs = await page
+      .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .evaluateAll((els) => els.map((e) => e.getAttribute('href')!));
+    expect(hrefs).toEqual(['/favicon.svg', '/favicon.png', '/apple-touch-icon.png']);
+    for (const href of hrefs) expect((await request.get(href)).ok(), href).toBe(true);
+  });
+
   test('ships sitemap, robots and OG image', async ({ request }) => {
     const sitemap = await request.get('/sitemap.xml');
     expect(sitemap.ok()).toBe(true);
