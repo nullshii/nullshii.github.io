@@ -66,9 +66,9 @@ describe('content integrity', () => {
     for (const p of projects.filter((p) => p.closedSource)) expect(p.links).toEqual([]);
   });
 
-  it('keeps the 40 hours/week result on Finance Reports', () => {
+  it('shows no metric badges on Finance Reports', () => {
     const finance = projects.find((p) => p.id === 'finance-reports');
-    expect(finance?.metrics?.[0]?.en).toMatch(/40 h\/week/);
+    expect(finance?.metrics).toBeUndefined();
   });
 
   it('does not publish a phone number', () => {

@@ -22,7 +22,6 @@ export interface UiStrings {
     source: string;
     telegram: string;
     closedSource: string;
-    screenshotPlaceholder: string;
     architecture: string;
   };
   skills: { heading: string };
@@ -55,7 +54,6 @@ export const ui: Record<Locale, UiStrings> = {
       source: 'Source',
       telegram: 'Open bot',
       closedSource: 'Closed source',
-      screenshotPlaceholder: 'Screenshot coming soon',
       architecture: 'Architecture',
     },
     skills: { heading: 'Skills' },
@@ -99,7 +97,6 @@ export const ui: Record<Locale, UiStrings> = {
       source: 'Mənbə kodu',
       telegram: 'Bota keç',
       closedSource: 'Qapalı mənbə',
-      screenshotPlaceholder: 'Ekran görüntüsü tezliklə',
       architecture: 'Arxitektura',
     },
     skills: { heading: 'Bacarıqlar' },
@@ -143,7 +140,6 @@ export const ui: Record<Locale, UiStrings> = {
       source: 'Исходный код',
       telegram: 'Открыть бота',
       closedSource: 'Закрытый код',
-      screenshotPlaceholder: 'Скриншот скоро появится',
       architecture: 'Архитектура',
     },
     skills: { heading: 'Навыки' },

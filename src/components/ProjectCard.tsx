@@ -30,14 +30,7 @@ function Media({ project, t }: { project: Project; t: UiStrings['projects'] }) {
       />
     );
   }
-  return (
-    <div
-      className="mt-auto grid aspect-[16/6] w-full place-items-center rounded-lg border border-dashed border-border bg-bg font-mono text-xs text-muted"
-      role="presentation"
-    >
-      {t.screenshotPlaceholder}
-    </div>
-  );
+  return null;
 }
 
 export function ProjectCard({ project, locale, t }: Props) {

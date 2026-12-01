@@ -22,7 +22,7 @@ export interface Project {
   tags: string[];
   links: ProjectLink[];
   closedSource?: boolean;
-  /** Render the architecture diagram instead of a screenshot placeholder. */
+  /** Render the architecture diagram as the card's media. */
   diagram?: boolean;
   /** Path under /public. Leave undefined until a real screenshot is approved. */
   screenshot?: string;
@@ -50,13 +50,6 @@ export const projects: Project[] = [
       az: 'Test-first (TDD) yanaşması ilə hazırlanıb. Backend: Java/Spring Boot və JUnit, sonra Python/FastAPI və PyTest-ə köçürülüb. Frontend: Vue, TypeScript, Tailwind və Jest. End-to-end testlər: Playwright və Selenium. Docker Compose ilə yerləşdirilib. Şirkətdaxili alətdir — kod və məlumat göstərilə bilməz, ona görə burada arxitektura verilib.',
       ru: 'Разработан через тестирование (TDD). Бэкенд: Java/Spring Boot с JUnit, затем перенесён на Python/FastAPI с PyTest. Фронтенд: Vue, TypeScript и Tailwind с Jest. Сквозные тесты: Playwright и Selenium. Развёрнут через Docker Compose. Это внутренний инструмент компании — код и данные показать нельзя, поэтому здесь только архитектура.',
     },
-    metrics: [
-      {
-        en: '~40 h/week of manual reporting saved',
-        az: 'həftədə ~40 saat əl işinə qənaət',
-        ru: '~40 ч/нед. ручной отчётности сэкономлено',
-      },
-    ],
     tags: [
       'Python',
       'FastAPI',

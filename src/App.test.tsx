@@ -38,7 +38,16 @@ describe('<App />', () => {
     expect(within(card).getByText('Closed source')).toBeInTheDocument();
     expect(within(card).getByRole('img', { name: /architecture/i })).toBeInTheDocument();
     expect(within(card).queryByRole('link')).toBeNull();
-    expect(within(card).getByText(/40 h\/week/)).toBeInTheDocument();
+    expect(within(card).queryByText(/40 h/)).toBeNull();
+  });
+
+  it('shows no screenshot placeholder on cards without media', () => {
+    render(<App locale="en" />);
+    expect(screen.queryByText(/coming soon/i)).toBeNull();
+    const heartrate = screen
+      .getAllByTestId('project-card')
+      .find((c) => c.dataset.project === 'heartrate-osc')!;
+    expect(heartrate.querySelector('img, figure')).toBeNull();
   });
 
   it('offers only email and LinkedIn in the contact section, no phone', () => {
