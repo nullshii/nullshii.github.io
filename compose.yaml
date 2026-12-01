@@ -1,0 +1,46 @@
+# Production-like run of the static site.
+#   Local:   docker compose up --build            -> http://localhost:8080/
+#   Server:  see README "Self-hosting with TLS"   (HTTP_PORT=80, HTTPS_PORT=443, SERVER_NAME=your.domain)
+name: portfolio
+
+services:
+  web:
+    build:
+      context: .
+      target: runner
+      args:
+        SITE_URL: ${SITE_URL:-https://nullshii.github.io}
+        VITE_CF_BEACON_TOKEN: ${VITE_CF_BEACON_TOKEN:-}
+    image: ${IMAGE:-ghcr.io/nullshii/portfolio:latest}
+    restart: unless-stopped
+    ports:
+      - '${HTTP_PORT:-8080}:80'
+      - '${HTTPS_PORT:-8443}:443'
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-localhost}
+    volumes:
+      - letsencrypt:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/healthz']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  # Let's Encrypt certificates. Only started with: docker compose --profile tls up -d
+  # First issuance: see README. This service then renews certificates every 12 hours.
+  certbot:
+    image: certbot/certbot:v4.0.0
+    profiles: [tls]
+    restart: unless-stopped
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    entrypoint: >-
+      sh -c 'trap exit TERM;
+      while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done'
+
+volumes:
+  letsencrypt:
+  certbot-www:

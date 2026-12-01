@@ -1,0 +1,21 @@
+# With TLS on, port 80 only answers ACME challenges and health checks, and redirects the rest.
+server {
+  listen 80;
+  listen [::]:80;
+  server_name _;
+
+  location = /healthz {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  location ^~ /.well-known/acme-challenge/ {
+    root /var/www/certbot;
+    default_type text/plain;
+  }
+
+  location / {
+    return 301 https://${SERVER_NAME}$request_uri;
+  }
+}

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+*.log
+.env
+.env.*
+!.env.example
+docker/certs/
+docker/certbot/
+.DS_Store
+Thumbs.db
+
+# Private planning notes (contain a phone number)
+PORTFOLIO_BRIEF.md

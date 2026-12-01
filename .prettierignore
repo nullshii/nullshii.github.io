@@ -1,0 +1,7 @@
+dist
+dist-ssr
+pnpm-lock.yaml
+playwright-report
+test-results
+.lighthouseci
+PORTFOLIO_BRIEF.md
